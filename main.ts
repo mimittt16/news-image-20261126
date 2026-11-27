@@ -60,6 +60,7 @@ while (off < png.length) {
   }
   if (type === 'IEND') {
     sawIend = true;
+    if (len !== 0) throw new Error(`entry.png: IEND length ${len}, expected 0`);
     if (dataEnd + 4 !== png.length) throw new Error('entry.png: trailing bytes after IEND');
     break;
   }
